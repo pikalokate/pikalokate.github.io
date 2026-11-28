@@ -84,7 +84,7 @@ export default function Page() {
               We&apos;ll go through this case study together on our call, where I&apos;ll focus on the main points. The full page is here for you to explore afterwards, or before if you&apos;re curious.
             </p>
           </div>
-          <Link href="/talks/seller-to-buyer/" className="shrink-0 self-end text-[14px] text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground">
+          <Link href="/talks/seller-to-buyer/" className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#111] px-4 py-2 text-[14px] font-medium whitespace-nowrap text-white hover:bg-[#333] sm:self-end">
             Open the page →
           </Link>
         </div>
