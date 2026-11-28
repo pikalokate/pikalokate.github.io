@@ -1,6 +1,5 @@
 // A short intro video for the interviewer, sent before the call. Unlisted: nothing links here.
 import type { Metadata } from "next"
-import Link from "next/link"
 import { asset } from "@/lib/asset"
 import IntroVideo from "@/components/talk/IntroVideo"
 import { site } from "@/lib/site"
@@ -57,7 +56,7 @@ export default function Page() {
       </p>
 
       <IntroVideo
-        src={asset("/talks/seller-to-buyer/intro.mp4")}
+        src={asset("/talks/seller-to-buyer/intro.mp4?v=2")}
         poster={asset("/talks/seller-to-buyer/intro-poster.webp")}
         captions={asset("/talks/seller-to-buyer/intro.vtt")}
       />
@@ -84,9 +83,9 @@ export default function Page() {
               We&apos;ll go through this case study together on our call, where I&apos;ll focus on the main points. The full page is here for you to explore afterwards, or before if you&apos;re curious.
             </p>
           </div>
-          <Link href="/talks/seller-to-buyer/" className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#111] px-4 py-2 text-[14px] font-medium whitespace-nowrap text-white hover:bg-[#333] sm:self-end">
+          <a href={asset("/talks/seller-to-buyer/?from=intro")} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#111] px-4 py-2 text-[14px] font-medium whitespace-nowrap text-white hover:bg-[#333] sm:self-end">
             Open the page →
-          </Link>
+          </a>
         </div>
       </section>
 

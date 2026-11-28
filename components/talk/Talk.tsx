@@ -4,6 +4,7 @@ import Media from "@/components/case-study/Media"
 import CopyField from "./CopyField"
 import PhoneToggle from "./PhoneToggle"
 import MoreAboutMe from "./MoreAboutMe"
+import BackToIntro from "./BackToIntro"
 
 export type PresenterNotes = Record<
   string,
@@ -570,6 +571,7 @@ export default function Talk({ notes }: { notes?: PresenterNotes }) {
   return (
     <main className="mx-auto w-full max-w-[1120px] px-5 pb-32 sm:px-8">
       <header className="pt-14 sm:pt-20">
+        <BackToIntro />
         <p className="text-[13px] text-muted-foreground">
           Kate Pikalo · Lead Product Designer
         </p>

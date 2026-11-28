@@ -7,6 +7,30 @@ export default function IntroVideo({ src, poster, captions }: { src: string; pos
   const [text, setText] = useState("")
   const [on, setOn] = useState(true)
 
+  // Phones sometimes show a black, broken player: when the page comes back from the browser's back/forward cache,
+  // or after a failed load. In both cases, load the video again (once per error) so it always shows.
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    let retries = 0
+    const reload = () => {
+      v.src = src
+      v.load()
+    }
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) reload()
+    }
+    const onError = () => {
+      if (retries++ < 2) setTimeout(reload, 400)
+    }
+    window.addEventListener("pageshow", onShow)
+    v.addEventListener("error", onError)
+    return () => {
+      window.removeEventListener("pageshow", onShow)
+      v.removeEventListener("error", onError)
+    }
+  }, [src])
+
   useEffect(() => {
     const v = video.current
     if (!v) return
@@ -34,7 +58,7 @@ export default function IntroVideo({ src, poster, captions }: { src: string; pos
 
   return (
     <div className="relative mt-10 overflow-hidden rounded-2xl border border-border bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)]">
-      <video ref={video} className="block aspect-video w-full" src={src} poster={poster} controls playsInline preload="metadata">
+      <video ref={video} className="block aspect-video w-full" src={src} poster={poster} controls playsInline preload="auto">
         <track kind="captions" src={captions} srcLang="en" label="English" default />
       </video>
       {on && text && (
