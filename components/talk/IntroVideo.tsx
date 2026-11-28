@@ -7,29 +7,31 @@ export default function IntroVideo({ src, poster, captions }: { src: string; pos
   const [text, setText] = useState("")
   const [on, setOn] = useState(true)
 
-  // Phones sometimes show a black, broken player: when the page comes back from the browser's back/forward cache,
-  // or after a failed load. In both cases, load the video again (once per error) so it always shows.
+  // A new attempt number builds a fresh <video> with a fresh address, so a broken player is never reused.
+  const [attempt, setAttempt] = useState(0)
+
+  // iPhones show a black, broken player when the page comes back with the browser's back button (from its
+  // back/forward cache). The page is then loaded again from scratch. If a load fails, try twice more.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) location.reload()
+    }
+    window.addEventListener("pageshow", onShow)
+    return () => window.removeEventListener("pageshow", onShow)
+  }, [])
+
   useEffect(() => {
     const v = video.current
     if (!v) return
-    let retries = 0
-    const reload = () => {
-      v.src = src
-      v.load()
-    }
-    const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) reload()
-    }
     const onError = () => {
-      if (retries++ < 2) setTimeout(reload, 400)
+      if (attempt < 2) setTimeout(() => setAttempt(attempt + 1), 400)
     }
-    window.addEventListener("pageshow", onShow)
-    v.addEventListener("error", onError)
-    return () => {
-      window.removeEventListener("pageshow", onShow)
-      v.removeEventListener("error", onError)
-    }
-  }, [src])
+    // "true" also catches errors from the <source> inside, which don't reach the video otherwise.
+    v.addEventListener("error", onError, true)
+    // An error may have happened before this listener was added.
+    if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onError()
+    return () => v.removeEventListener("error", onError, true)
+  }, [attempt])
 
   useEffect(() => {
     const v = video.current
@@ -54,11 +56,12 @@ export default function IntroVideo({ src, poster, captions }: { src: string; pos
       track.removeEventListener("cuechange", onCue)
       v.textTracks.removeEventListener("change", onChange)
     }
-  }, [])
+  }, [attempt])
 
   return (
     <div className="relative mt-10 overflow-hidden rounded-2xl border border-border bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)]">
-      <video ref={video} className="block aspect-video w-full" src={src} poster={poster} controls playsInline preload="auto">
+      <video key={attempt} ref={video} className="block aspect-video w-full" poster={poster} controls playsInline preload="metadata">
+        <source src={attempt ? `${src}${src.includes("?") ? "&" : "?"}r=${attempt}` : src} type="video/mp4" />
         <track kind="captions" src={captions} srcLang="en" label="English" default />
       </video>
       {on && text && (
