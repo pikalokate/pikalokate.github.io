@@ -81,7 +81,7 @@ export default function Page() {
           <div className="max-w-[740px]">
             <p className="text-[15px] font-medium">The case study page</p>
             <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-              <span className="text-foreground">No need to read it before our call.</span> You can skip it, since I&apos;ll walk you through everything on our call. It&apos;s there to look back at afterwards, or to explore if you&apos;re curious.
+              We&apos;ll go through this case study together on our call, where I&apos;ll focus on the main points. The full page is here for you to explore afterwards, or before if you&apos;re curious.
             </p>
           </div>
           <Link href="/talks/seller-to-buyer/" className="shrink-0 self-end text-[14px] text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground">
