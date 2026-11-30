@@ -1,6 +1,7 @@
 // One talk, two views: the public view (images only) and the presenter view (Kate's notes and live links, local only).
 // Presenter-only data lives in app/talks/seller-to-buyer/presenter/notes.ts and is passed in as `notes`.
 import Media from "@/components/case-study/Media"
+import { asset } from "@/lib/asset"
 import CopyField from "./CopyField"
 import PhoneToggle from "./PhoneToggle"
 import MoreAboutMe from "./MoreAboutMe"
@@ -13,7 +14,7 @@ export type PresenterNotes = Record<
 
 type Chapter = {
   id: string
-  part: "Intro" | "Seller" | "Buyer" | "How I work" | "Before: Figma" | "Order portal" | "Close"
+  part: "Intro" | "Seller" | "Buyer" | "How I work" | "Order portal" | "Close"
   title: string
   min: number
   optional?: boolean
@@ -70,7 +71,7 @@ const chapters: Chapter[] = [
     points: [
       "My role: Lead Product Designer, UX and UI end to end. I work with front-end and back-end developers, the operations team and the CEO.",
       "Onbold is a Merchant of Record: we take care of payments, tax and legal for online sellers, so they can just sell.",
-      "Seller side: the Onbold app, a big platform where sellers run their business: payments, dashboards, customers, products and orders. Here I focus on creating product pages and orders.",
+      "Seller side: the Onbold app, a big platform where sellers run their business: payments, dashboards, customers, products and orders. Here I focus on creating product pages.",
       "Buyer side: the product page, checkout, and how buyers find their order again.",
       "Order portal: where buyers manage their order themselves: update their card, download invoices, cancel a subscription and more.",
       "How I work: from Figma to code with AI, and sharing working prototypes with the team.",
@@ -83,7 +84,7 @@ const chapters: Chapter[] = [
     title: "The Onbold app: a big platform for sellers",
     min: 1,
     lead: "Sellers run their whole business here: payments, dashboards, settlement reports, customers, products and orders.",
-    points: ["Here I focus on two parts: products that become product pages, and orders that become payment links."],
+    points: ["Here I focus on product pages: a product the seller creates becomes a page buyers can pay on. Sellers can also build an order and send it as a payment link."],
     body: (
       <Media
         src={`${T}/app-tour.mp4`}
@@ -230,11 +231,6 @@ const chapters: Chapter[] = [
           Each step asks the buyer to check one thing, when it&apos;s final. So they feel sure about what they&apos;re buying and
           what they&apos;re paying. It also fits the small screen: one block above the form, not two.
         </Row>
-        <Row label="Charge appears as">
-          We are the Merchant of Record, so the bank statement shows our name, not the seller&apos;s. The checkout shows the exact
-          line, ONBOLD.NET*NOVAAUDIO, before the buyer pays. Later the charge looks familiar, so fewer buyers ask their bank for the
-          money back (a chargeback).
-        </Row>
       </>
     ),
   },
@@ -284,64 +280,40 @@ const chapters: Chapter[] = [
     ),
   },
   {
-    id: "order",
-    part: "Seller",
-    title: "Create an order and send it as a link",
-    min: 3,
-    optional: true,
-    lead: "Back in the Onbold app, the second way to sell. For sellers who already know the buyer, like call centres: they build the order and send it to the buyer to pay.",
-    body: (
-      <>
-        <Media
-          src={`${T}/order-create.mp4`}
-          poster={`${T}/order-create-poster.webp`}
-          alt="Add Order in the Onbold app: the + next to Customer opens Add Customer, then a customer is picked; the + next to Product opens Add Product, then AirPods is picked and the summary updates."
-          width={1440}
-          height={900}
-          caption="A + next to the customer and the product: add what's missing without leaving the order."
-        />
-        <Row label="Before">
-          The old order form was uncomfortable to use. There was no way to add a product from inside the order: if it was missing,
-          the seller had to leave, create it, come back and start again, and lose what they had filled in.
-        </Row>
-        <Row label="Add in place">
-          A + next to the customer and the product opens a short form in a window, and the new item goes straight into the order.
-          The seller never leaves the page.
-        </Row>
-        <Row label="Only what's needed">
-          Most orders need just a customer, a product and a quantity. Fee, discount and tax for each product stay folded behind
-          &ldquo;Show Fee and Discount&rdquo;, there when needed and out of the way when not.
-        </Row>
-        <Row label="More products, faster">
-          &ldquo;Add More Products&rdquo; puts several items in one order. Sellers can sort products into groups, then switch the
-          picker from List to Group to find the right one faster.
-        </Row>
-        <Row label="Always clear">
-          The summary on the right updates with every change: product total, fees, discounts, tax and the total. The seller sees
-          what the buyer will pay before sending the link.
-        </Row>
-        <Row label="Why it matters">
-          Order creation is the task sellers repeat most. Every time they had to stop and leave, they lost their work and their
-          trust in the tool.
-        </Row>
-      </>
-    ),
-  },
-  {
     id: "board",
-    part: "Buyer",
+    part: "How I work",
     title: "Every way into the Order portal, on one map",
     min: 2,
     lead: "After paying, buyers need to find their order again. I mapped every way in, so the whole team sees the same picture.",
     body: (
       <>
-        <Media
-          src={`${BJ}/journey-board.webp`}
-          alt="A journey board: product pages, orders and onbold.net on the left, connected by lines to checkouts, emails and the Order portal."
-          width={1934}
-          height={2399}
-          caption="Product pages, orders, emails and onbold.net all lead to the same portal."
-        />
+        <figure className="my-10">
+          <div className="relative overflow-hidden rounded-xl border border-border bg-frame">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`${BJ}/journey-board.webp`)} alt="A journey board: product pages, orders and onbold.net on the left, connected by lines to checkouts, emails and the Order portal." width={1934} height={2399} loading="lazy" decoding="async" className="block h-auto w-full" />
+            {/* Marks the part of the board shown zoomed in below. */}
+            <div className="absolute rounded-md border-2 border-[#2563eb] bg-[#2563eb]/10" style={{ left: "19.3%", top: "27.5%", width: "7.4%", height: "8.9%" }}>
+              <span className="absolute top-full left-0 mt-1.5 rounded-full bg-[#2563eb] px-2.5 py-1 text-[12px] font-medium whitespace-nowrap text-white">
+                Zoomed in below ↓
+              </span>
+            </div>
+          </div>
+          <figcaption className="mt-3 text-[13px] leading-[1.5] text-muted-foreground">
+            Product pages, orders, emails and onbold.net all lead to the same portal.
+          </figcaption>
+        </figure>
+        <figure className="my-10">
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#2563eb] px-3 py-1 text-[13px] font-medium text-white">
+            Zoomed in: one checkout on the map
+          </p>
+          <div className="overflow-hidden rounded-xl border-2 border-[#2563eb]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`${T}/journey-zoom.webp`)} alt="Zoomed in on one checkout on the map: numbered pins next to the terms and withdrawal texts, and below them cards for each seller setting (supplier product terms and withdrawal treatment) with the same numbers and a table of the six return texts." width={1290} height={1640} loading="lazy" decoding="async" className="block h-auto w-full" />
+          </div>
+          <figcaption className="mt-3 text-[13px] leading-[1.5] text-muted-foreground">
+            Each number links a line on the checkout to the seller setting in the Onbold app that shows it, with the rule written below.
+          </figcaption>
+        </figure>
         <Row label="Every screen">
           Each way in is drawn step by step with real screens: product page, customer information, checkout, successful and failed
           payment, the emails, onbold.net and the Order portal. For single payments and for subscriptions.
@@ -365,11 +337,44 @@ const chapters: Chapter[] = [
     ),
   },
   {
+    id: "charge",
+    part: "Buyer",
+    title: "Charge appears as: no surprise on the bank statement",
+    min: 2,
+    lead: "Buyers pay a seller they know, but the bank shows our name. So every checkout shows the exact bank line before they pay.",
+    body: (
+      <>
+        <Media
+          src={`${T}/charge-checkout.webp`}
+          alt="Checkout for Nova Audio: order summary on the left and, framed in blue under it, Charge appears as ONBOLD.NET*NOVAAUDIO, card payment, €48.39. Card form and Pay €48.39 on the right."
+          width={2880}
+          height={1320}
+          caption="Every checkout shows the exact line the buyer will see on their bank statement."
+        />
+        <Row label="The problem">
+          We are the Merchant of Record, so the charge comes from us, not the seller. A buyer gets sneakers from a small brand on
+          Instagram, then sees ONBOLD.NET in their bank app, a name they never saw. It looks like a charge they didn&apos;t make.
+        </Row>
+        <Row label="My decision">
+          I added a &ldquo;Charge appears as&rdquo; block to every checkout. It shows the exact bank line, ONBOLD.NET plus the
+          seller&apos;s name, and the amount, right before the buyer pays.
+        </Row>
+        <Row label="Why it matters">
+          A charge the buyer doesn&apos;t recognise often becomes a chargeback: they ask their bank for the money back. Chargebacks
+          cost sellers money and hurt their account. A familiar line prevents many of them.
+        </Row>
+        <Row label="If they still wonder">
+          The bank line says onbold.net, so a buyer who searches it lands on our help page and finds their order.
+        </Row>
+      </>
+    ),
+  },
+  {
     id: "net",
     part: "Buyer",
-    title: "onbold.net: find your order",
+    title: "onbold.net: the buyer's help page",
     min: 3,
-    lead: "For a buyer who sees ONBOLD.NET on their card statement, or bought through a partner platform: enter your email, get a code, see your order.",
+    lead: "A buyer who searches the name from their bank statement lands here. It's more than a way to find an order: buyers get answers, reach support, and manage their order. Any buyer who paid through us can sign in with the email they used.",
     body: (
       <>
         <Media
@@ -409,6 +414,27 @@ const chapters: Chapter[] = [
           Years of Figma: design systems, prototypes with every flow connected, and files set up so developers could find their way.
           Developers then rebuilt each screen in code.
         </Row>
+        <Media
+          src={`${T}/ds-figma.webp`}
+          alt="The BillPro Design System file in Figma: the Pages list on the left, the Inputs page open on the canvas with every field type and state."
+          width={2880}
+          height={1506}
+          caption="Our design system in Figma. Inputs is one page of 28."
+        />
+        <Row label="The design system">
+          <span className="text-[22px] font-medium">28 component pages</span>
+          <br />
+          About 200 component sets and 1,500 components: buttons, inputs, tables, filters, date pickers, statuses, cards and more. One
+          system, so every screen across our platforms works the same way.
+        </Row>
+        <Media
+          src="/projects/billpro/prototype.webp"
+          alt="The Order Summary page in Figma in prototype view: dozens of desktop and mobile screens, connected by hundreds of blue prototype links."
+          frame="crop"
+          width={2400}
+          height={1599}
+          caption="One of my Figma prototypes: 127 screens and 608 links, so every path could be clicked before it was built."
+        />
         <Row label="Now">
           I work inside our product repositories with Claude Code. I build full features, from screens to the logic behind them,
           and send them as pull requests. Developers review the code, connect the APIs and ship it.
@@ -451,10 +477,6 @@ const chapters: Chapter[] = [
           Our operations team works with sellers every day. The same requests kept coming back: cancel this subscription, change
           this card, send this invoice. Each one was a call or a message, and each one took someone&apos;s time.
         </Row>
-        <Row label="Who did the work">
-          Sellers changed cards and plans by hand inside our platform. When they couldn&apos;t, they asked our operations team, who did
-          it for them. That happened a few times a week, and every time it was slow for the buyer and extra work for everyone else.
-        </Row>
         <Row label="The idea">
           Not a faster support process, but tools for buyers to do it themselves. One page per order, with no account to create.
         </Row>
@@ -463,46 +485,6 @@ const chapters: Chapter[] = [
           sellers spend less time on after-sale requests. And because buyers can update an expiring card themselves, sooner, we
           see fewer failed payments and fewer cancellations.
         </Row>
-      </>
-    ),
-  },
-  {
-    id: "figma",
-    part: "Before: Figma",
-    title: "Where it started: the Order portal in Figma",
-    min: 2,
-    lead: "The Order portal was built years ago, when I worked in Figma. Our seller platforms started in Figma too.",
-    body: (
-      <>
-        <div className="grid items-end gap-x-6 sm:grid-cols-[2.2fr_1fr] [&_figure]:my-4">
-          <Media src={`${BJ}/portal-failed-dark.webp`} alt="Order portal: a failed order with a Failed badge and a red Update Card button under the saved card, and unpaid invoices marked in the list." width={2880} height={2273} caption="Failed payment: the fix comes first." />
-          <Media src={`${T}/email-card-expired.webp`} alt="Email: your payment card has expired, with an Update Card button." width={1204} height={1666} caption="And an email with the same fix." />
-        </div>
-        <Row label="When things go wrong">
-          When a card expires or a payment fails, the fix comes first: a red Update Card button right under the card, and an email
-          with the same button. I use red only for real problems, so a healthy order stays calm.
-        </Row>
-        <Media
-          src={`${T}/ds-figma.webp`}
-          alt="The BillPro Design System file in Figma: the Pages list on the left, the Inputs page open on the canvas with every field type and state."
-          width={2880}
-          height={1506}
-          caption="Our design system in Figma. Inputs is one page of 28."
-        />
-        <Row label="The design system">
-          <span className="text-[22px] font-medium">28 component pages</span>
-          <br />
-          About 200 component sets and 1,500 components: buttons, inputs, tables, filters, date pickers, statuses, cards and more. One
-          system, so every screen across our platforms works the same way.
-        </Row>
-        <Media
-          src="/projects/billpro/prototype.webp"
-          alt="The Order Summary page in Figma in prototype view: dozens of desktop and mobile screens, connected by hundreds of blue prototype links."
-          frame="crop"
-          width={2400}
-          height={1599}
-          caption="One of my Figma prototypes: 127 screens and 608 links, so every path could be clicked before it was built."
-        />
       </>
     ),
   },
@@ -530,11 +512,46 @@ const chapters: Chapter[] = [
     ),
   },
   {
+    id: "failed",
+    part: "Order portal",
+    title: "Before a card expires, the buyer updates it",
+    min: 2,
+    lead: "We don't wait for a payment to fail. When a card is about to expire, the buyer gets an email, opens the Order portal and adds a new card in a minute.",
+    body: (
+      <>
+        <div className="grid items-start gap-x-6 sm:grid-cols-[1fr_1.6fr] [&_figure]:my-4">
+          <Media src={`${T}/email-card-expiring-light.webp`} alt="Email: your payment card will expire soon, with the order and card details and an Update Card button." width={1400} height={1426} caption="1. The buyer gets an email. Update Card opens the Order portal." />
+          <Media src={`${T}/portal-expiring-light.webp`} alt="Order portal: an active subscription, the saved card marked Expires Soon in orange, and an Update Card button right under it. All payments so far are paid." width={2880} height={2272} caption="2. In the portal, the fix comes first." />
+        </div>
+        <Row label="Before the portal">
+          Sellers fixed cards by hand in the Onbold app. They called the buyer, asked for the new card details over the phone, and
+          entered them. It took a lot of their time, and a call asking for card details can feel like a scam.
+        </Row>
+        <Row label="Prevent, not repair">
+          An expired card is already a problem: the next payment fails. So the buyer hears from us before that, while the card
+          still works and every payment is paid.
+        </Row>
+        <Row label="The email">
+          It&apos;s on by default and sent automatically when a saved card expires this month and still pays for an open order, like a subscription.
+          Its Update Card button opens the order in the Order portal.
+        </Row>
+        <Row label="In the portal">
+          The card is marked Expires Soon on a light orange badge, with an Update Card button right under it. It opens a window where the buyer
+          adds the new card. Orange means &quot;act soon&quot;; red is only for real problems, like a failed payment.
+        </Row>
+        <Row label="What changed">
+          Buyers update their card themselves, before anything goes wrong. Sellers save time, and our operations team
+          doesn&apos;t have to handle these cases.
+        </Row>
+      </>
+    ),
+  },
+  {
     id: "now",
     part: "Order portal",
-    title: "What I'm building now: withdrawal and refunds",
+    title: "The portal keeps growing: withdrawal and refunds",
     min: 3,
-    lead: "A complex flow with legal rules: the buyer's right to withdraw, returns and refunds. The rules differ for goods, digital content and services.",
+    lead: "We keep adding to our products to make life easier for sellers and buyers. Next in the Order portal: withdrawal and refunds, so buyers can ask for them alone. It's a work in progress, with legal rules that differ for goods, digital content and services.",
     body: (
       <>
         <Media
@@ -554,6 +571,50 @@ const chapters: Chapter[] = [
         </Row>
         <Row label="Notes on the screen">
           Each coloured dot says when an element shows and where its data comes from. Developers read the same notes I do.
+        </Row>
+        <figure className="my-10">
+          <div className="relative overflow-hidden rounded-xl border border-border bg-frame">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`${T}/refund-map.webp`)} alt="Refund and withdrawal map: two large trees of portal screens and states, one for orders not shipped yet and one for shipped goods, with a legend for buyer, seller, Onbold, carrier or payment, and automatic steps." width={2596} height={1622} loading="lazy" decoding="async" className="block h-auto w-full" />
+            <div className="absolute rounded-md border-2 border-[#2563eb] bg-[#2563eb]/10" style={{ left: "0.4%", top: "12.2%", width: "6.3%", height: "12%" }}>
+              <span className="absolute -top-3 -right-3 flex size-6 items-center justify-center rounded-full bg-[#2563eb] text-[12px] font-medium text-white">1</span>
+            </div>
+            <div className="absolute rounded-md border-2 border-[#2563eb] bg-[#2563eb]/10" style={{ left: "10.8%", top: "33.6%", width: "5.9%", height: "13.2%" }}>
+              <span className="absolute -top-3 -right-3 flex size-6 items-center justify-center rounded-full bg-[#2563eb] text-[12px] font-medium text-white">2</span>
+            </div>
+          </div>
+          <figcaption className="mt-3 text-[13px] leading-[1.5] text-muted-foreground">
+            In progress: every refund and withdrawal case on one map, for the team to review.
+          </figcaption>
+        </figure>
+        <figure className="my-10">
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <div>
+              <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#2563eb] px-3 py-1 text-[13px] font-medium text-white">Zoomed in · 1</p>
+              <div className="overflow-hidden rounded-xl border-2 border-[#2563eb]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(`${T}/refund-zoom-1.webp`)} alt="Close-up: no return required. Refund approved, then refund processing, sent or needing payment support, while the seller sees Order withdrawn and refunded." width={1078} height={1132} loading="lazy" decoding="async" className="block h-auto w-full" />
+              </div>
+            </div>
+            <div>
+              <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#2563eb] px-3 py-1 text-[13px] font-medium text-white">Zoomed in · 2</p>
+              <div className="overflow-hidden rounded-xl border-2 border-[#2563eb]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(`${T}/refund-zoom-2.webp`)} alt="Close-up: the seller uploads a return label. The carrier scans it and the refund is processed, or the return deadline passes, with Kate's open question in red." width={1012} height={1226} loading="lazy" decoding="async" className="block h-auto w-full" />
+              </div>
+            </div>
+          </div>
+          <figcaption className="mt-3 text-[13px] leading-[1.5] text-muted-foreground">
+            Each card is what the buyer sees, with the step that leads to it. Red notes are my open questions for the team.
+          </figcaption>
+        </figure>
+        <Row label="Every case on one map">
+          Before building more screens, I&apos;m mapping every case that can happen after a buyer asks to cancel, withdraw or get a
+          refund, and what each person sees. Colours show who acts at each step: the buyer, the seller, Onbold, the carrier or
+          payment, or the system.
+        </Row>
+        <Row label="Open questions">
+          It&apos;s a work in progress. I still have open questions, and I&apos;ll go through them with the team before we build.
         </Row>
       </>
     ),
