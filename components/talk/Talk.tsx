@@ -402,7 +402,7 @@ const chapters: Chapter[] = [
     part: "How I work",
     title: "How I work now: from Figma to code",
     min: 2,
-    lead: "onbold.net is a good example of how I work today: I built it fully in code. For many years before, I designed in Figma.",
+    lead: "Today I design and build in code, inside our product repositories. For many years before, I designed in Figma.",
     body: (
       <>
         <Row label="Before">
