@@ -421,6 +421,13 @@ const chapters: Chapter[] = [
           Several AI chats at once, each with its own task: different parts of a feature in parallel, my Linear tasks kept up to
           date, and my work committed to GitHub with notes for developers.
         </Row>
+        <Media
+          src={`${T}/vscode-setup.webp`}
+          alt="VS Code with several Claude Code chats side by side: a git branch, a Linear task, withdrawal and refund modals, a dashboard page and shipping statuses, with source control and the terminal open."
+          width={2880}
+          height={1504}
+          caption="My VS Code: one chat per task, with GitHub and Linear in the same window."
+        />
         <Row label="My rules">
           I make the design decisions; AI helps me build them. I review every screen, and developers review every pull request
           before it goes live.
