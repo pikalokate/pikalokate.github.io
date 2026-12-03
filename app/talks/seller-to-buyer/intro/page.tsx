@@ -49,10 +49,10 @@ export default function Page() {
     </header>
     </div>
     <main className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-28 sm:px-8 sm:pt-10">
-      <h1 className="text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">Hi, I&apos;m Kate</h1>
+      <h1 className="text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">A short video before our call</h1>
       <p className="mt-3 max-w-[680px] text-[16px] leading-7 text-muted-foreground">
-        I&apos;m looking forward to our call. Here is a short video, under a minute, so you know what we&apos;ll go through
-        together. Sound on.
+        Hi, I&apos;m Kate, and I&apos;m looking forward to our call. This video is under a minute and shows what we&apos;ll go
+        through together. Sound on.
       </p>
 
       <IntroVideo
