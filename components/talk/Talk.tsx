@@ -105,30 +105,28 @@ const chapters: Chapter[] = [
     body: (
       <>
         <Media
-          src={`${T}/product-create.mp4`}
-          poster={`${T}/product-create-poster.webp`}
-          alt="Creating AirPods Pro in the Onbold app: name and descriptions, Single Payment, price 249, then the product page step with six photos and the colours White, Black and Silver."
+          src={`${T}/product-create-page-v2.mp4`}
+          poster={`${T}/product-create-page-poster.webp`}
+          alt="Creating AirPods Pro on one page in the Onbold app: name and short description, Single Payment, price 249, then Enable Product page, six photos and the colours White, Black and Silver, ending on Create Product."
           width={1440}
           height={900}
-          caption="Four short steps: basics, purchase type, price, product page."
+          caption="One page: details, purchase type, price, then the product page with photos and colours."
         />
+        <Row label="One page">
+          I recently moved product creation from a window with steps to one full page. Each part appears once the part above it is
+          filled in, and the summary on the right updates as the seller types. More room, and the seller sees the whole product
+          at once.
+        </Row>
         <Row label="Purchase type">
           Sellers choose how buyers pay: a single payment or a subscription. The type decides which price fields appear, so the
           seller only fills in what applies to their product.
         </Row>
-        <Media
-          src={`${T}/product-details.webp`}
-          alt="Product details of AirPods: status, descriptions, Single Payment, price €39.99, and the product page link with a copy button."
-          width={2880}
-          height={2600}
-          caption="Product details: the link is ready to copy."
-        />
         <Row label="Product page">
           A page the seller can share with anyone, or place anywhere: their website, social media, a message. Photos and options
-          like colour are added in the same flow, and the link is ready to copy on the product.
+          like colour are added on the same page. Once the product is saved, its link is ready to copy.
         </Row>
         <Row label="How I built it">
-          I designed and built this last step and the product details in our real code repository, with AI, and sent them to
+          I designed and built the product page part of this form and the product details in our real code repository, with AI, and sent them to
           developers as a pull request. They connected the real logic. No handoff file in between, so it reached sellers faster.
         </Row>
       </>
