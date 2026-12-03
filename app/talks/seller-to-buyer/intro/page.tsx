@@ -7,7 +7,7 @@ import MoreAboutMe from "@/components/talk/MoreAboutMe"
 import { ArrowUpRight, GitHubIcon, LinkedInIcon } from "@/components/icons"
 
 export const metadata: Metadata = {
-  title: "Hi Juan Posse: intro to our call",
+  title: "Intro to our call",
   description: "A short video intro to our call: one journey from seller to buyer.",
   robots: { index: false, follow: false },
   openGraph: {
@@ -49,10 +49,10 @@ export default function Page() {
     </header>
     </div>
     <main className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-28 sm:px-8 sm:pt-10">
-      <h1 className="text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">Hi Juan Posse,</h1>
+      <h1 className="text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">Hi, I&apos;m Kate</h1>
       <p className="mt-3 max-w-[680px] text-[16px] leading-7 text-muted-foreground">
-        I&apos;m Kate, and I&apos;m looking forward to our call. Here is a short video, under a minute, so you know what we&apos;ll
-        go through together. Sound on.
+        I&apos;m looking forward to our call. Here is a short video, under a minute, so you know what we&apos;ll go through
+        together. Sound on.
       </p>
 
       <IntroVideo
